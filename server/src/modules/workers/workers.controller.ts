@@ -113,7 +113,15 @@ export class WorkersController {
     @PaginationPage() page: Page,
   ): Promise<PaginatedResponse<BonusShiftDTO>> {
     const filters = { jobType: query.jobType, location: query.location };
-    console.log("TODO: Implement me!", { id, page, filters });
-    return { data: [], links: {} };
+    const { data, nextPage } = await this.service.getBonusShifts({
+      workerId: id,
+      page,
+      filters,
+    });
+
+    return {
+      data,
+      links: { next: nextLink({ nextPage, request }) },
+    };
   }
 }
